@@ -62,7 +62,7 @@ public class Board
     {
         foreach (Piece piece in GetAllPieces(byColor))
         {
-            List<Position> attacks = piece.GetPseudoLegalMoves(this);
+            List<Position> attacks = piece.GetAttackedSquares(this);
             if (attacks.Contains(target))
                 return true;
         }

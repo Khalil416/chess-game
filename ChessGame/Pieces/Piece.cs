@@ -20,9 +20,15 @@ public abstract class Piece
     }
 
     //Abstract method
-    // Returns every square this piece could move to, ignoring 
+    // Returns every square this piece could move to, ignoring
     // whether the move leaves the friendly king in check.
     public abstract List<Position> GetPseudoLegalMoves(Board board);
+
+    // Returns every square this piece genuinely attacks/defends (used for
+    // check and castling-safety detection). For most pieces this is the
+    // same as GetPseudoLegalMoves; pawns override this since their forward
+    // moves are not captures.
+    public virtual List<Position> GetAttackedSquares(Board board) => GetPseudoLegalMoves(board);
 
     // Unicode symbol used to render the piece on the board.
     public virtual char Symbol

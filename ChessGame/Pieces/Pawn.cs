@@ -64,4 +64,22 @@ public class Pawn : Piece, IFirstMoveTrackable
 
         return moves;
     }
+
+    // A pawn only attacks the two diagonal squares in front of it —
+    // it does not attack the square(s) it can move forward into.
+    public override List<Position> GetAttackedSquares(Board board)
+    {
+        var attacks = new List<Position>();
+        int row = Position.Row;
+        int col = Position.Col;
+
+        foreach (int dc in new[] { -1, 1 })
+        {
+            var diag = new Position(row + Direction, col + dc);
+            if (diag.IsValid())
+                attacks.Add(diag);
+        }
+
+        return attacks;
+    }
 }
